@@ -1,0 +1,6 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+handler.zip
+out.json
+.DS_Store
