@@ -15,7 +15,7 @@ resource "aws_iam_role" "github_deploy" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:MirMohammadHashim/terraform-aws-credit-ledger:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = "repo:MirMohammadHashim@113930847/terraform-aws-credit-ledger@1477317881:ref:refs/heads/main"
         }
       }
     }]
