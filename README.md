@@ -76,3 +76,7 @@ flowchart TD
 
 - Region: ap-southeast-2 (Sydney)
 - The state bucket stores Terraform's own state, so do not run `terraform destroy` on the whole project without removing the bucket from the state first.
+
+## CI
+
+GitHub Actions runs `terraform fmt -check` and `terraform validate` on every push and pull request.
