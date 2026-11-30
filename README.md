@@ -52,6 +52,26 @@ curl -X POST "$API/customers/ramesh/entries" \
 curl "$API/customers/ramesh/entries"
 ```
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Client / curl] -->|HTTPS request| A[API Gateway<br/>HTTP API]
+    A -->|triggers| L[Lambda<br/>Python]
+    L -->|PutItem / Query| D[(DynamoDB<br/>entries table)]
+    L -.->|logs| C[CloudWatch Logs]
+    R[IAM role<br/>least privilege] -.->|allows only this table| L
+```
+
+## How Terraform manages it
+
+```mermaid
+flowchart TD
+    F[Terraform files<br/>main.tf, lambda.tf, apigateway.tf, s3.tf] -->|terraform plan / apply| T[Terraform]
+    T -->|creates and updates| AWS[AWS resources<br/>DynamoDB, Lambda, IAM, API Gateway, S3]
+    T <-->|reads and writes state, with locking| S[(S3 bucket<br/>terraform.tfstate)]
+```
+
 ## Notes
 
 - Region: ap-southeast-2 (Sydney)
